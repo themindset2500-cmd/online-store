@@ -1,1 +1,1094 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FORME — Premium Audio</title>
+
+<style>
+:root {
+    --bg: #f5f4f0;
+    --text: #171717;
+    --muted: #777;
+    --white: #fff;
+    --accent: #b8b8b3;
+    --dark: #171717;
+    --line: #deded8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+/* NAVIGATION */
+
+header {
+    width: 100%;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245,244,240,0.95);
+    backdrop-filter: blur(12px);
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: #999;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    opacity: 0.5;
+}
+
+.cart-btn {
+    background: var(--dark);
+    color: white;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 70px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6vw, 85px);
+    line-height: 0.98;
+    letter-spacing: -5px;
+    margin-bottom: 30px;
+}
+
+.hero h1 span,
+.section-title span {
+    color: #888;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 400px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 25px;
+    border-radius: 30px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.btn-dark {
+    background: var(--dark);
+    color: white;
+}
+
+.btn-dark:hover {
+    background: #444;
+    transform: translateY(-2px);
+}
+
+.hero-image {
+    position: relative;
+    background: #e4e3de;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.hero-image img {
+    aspect-ratio: 1 / 1;
+    mix-blend-mode: multiply;
+}
+
+.image-label {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+/* PRODUCT STRIP */
+
+.product-strip {
+    padding: 25px 7%;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.product-strip span {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+}
+
+/* STORY */
+
+.story {
+    padding: 120px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.story-image {
+    background: #e4e3de;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.story-image img {
+    aspect-ratio: 1 / 1;
+    mix-blend-mode: multiply;
+}
+
+.story-text h2 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin-bottom: 25px;
+}
+
+.story-text p {
+    max-width: 430px;
+    color: var(--muted);
+    line-height: 1.9;
+}
+
+.number {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 30px;
+    display: block;
+}
+
+/* FEATURES */
+
+.features {
+    padding: 80px 7%;
+    background: #e8e7e1;
+}
+
+.section-title {
+    font-size: clamp(35px, 5vw, 60px);
+    letter-spacing: -3px;
+    margin-bottom: 60px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.feature-card {
+    border-top: 1px solid #c8c8c0;
+    padding-top: 25px;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #777;
+}
+
+.feature-number {
+    color: #888;
+    font-size: 11px;
+    margin-bottom: 35px;
+}
+
+/* PRODUCT */
+
+.shop {
+    padding: 120px 7%;
+}
+
+.shop-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.shop-image {
+    background: #e4e3de;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.shop-image img {
+    aspect-ratio: 1 / 1;
+    mix-blend-mode: multiply;
+}
+
+.shop-info .label {
+    margin-bottom: 20px;
+}
+
+.shop-info h2 {
+    font-size: 42px;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.price {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.price small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+select, input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+select:focus, input:focus {
+    border-color: #555;
+}
+
+.quantity-row {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.quantity-row input {
+    width: 100px;
+}
+
+.quantity-row button {
+    flex: 1;
+}
+
+.shop-info .btn {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.btn-outline {
+    border: 1px solid var(--dark);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: #e8e7e1;
+}
+
+.shipping-note {
+    font-size: 11px;
+    line-height: 1.7;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* CART */
+
+.cart-panel {
+    position: fixed;
+    right: -420px;
+    top: 0;
+    width: 380px;
+    max-width: 100%;
+    height: 100vh;
+    background: white;
+    z-index: 200;
+    padding: 35px;
+    box-shadow: -5px 0 25px rgba(0,0,0,0.1);
+    transition: 0.35s;
+}
+
+.cart-panel.open {
+    right: 0;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.close-btn {
+    font-size: 25px;
+    background: transparent;
+}
+
+.cart-product {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.cart-product img {
+    width: 85px;
+    background: #e4e3de;
+    border-radius: 5px;
+}
+
+.cart-product p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.cart-total {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.cart-panel .btn {
+    width: 100%;
+    text-align: center;
+}
+
+.empty-cart {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* CHECKOUT */
+
+.checkout {
+    display: none;
+    padding: 80px 7%;
+    background: #e8e7e1;
+}
+
+.checkout.active {
+    display: block;
+}
+
+.checkout-box {
+    max-width: 600px;
+    margin: auto;
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+}
+
+.checkout-box h2 {
+    font-size: 35px;
+    letter-spacing: -2px;
+    margin-bottom: 15px;
+}
+
+.checkout-box p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.checkout-box button {
+    width: 100%;
+}
+
+/* CLOSING */
+
+.closing {
+    padding: 120px 7%;
+    background: #191919;
+    color: white;
+    text-align: center;
+}
+
+.closing h2 {
+    font-size: clamp(40px, 6vw, 75px);
+    line-height: 1;
+    letter-spacing: -4px;
+    margin-bottom: 35px;
+}
+
+.closing h2 span {
+    color: #888;
+}
+
+.closing .btn {
+    background: white;
+    color: black;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 40px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+footer p, footer a {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav {
+        display: none;
+    }
+
+    .hero {
+        padding: 60px 5%;
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .story {
+        padding: 70px 5%;
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .features {
+        padding: 70px 5%;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .shop {
+        padding: 70px 5%;
+    }
+
+    .shop-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .shop-info h2 {
+        font-size: 35px;
+    }
+
+    .checkout {
+        padding: 50px 5%;
+    }
+
+    .checkout-box {
+        padding: 25px;
+    }
+
+    .closing {
+        padding: 80px 5%;
+    }
+
+    footer {
+        padding: 35px 5%;
+        flex-direction: column;
+        text-align: center;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="#">FORME<span>.</span></a>
+
+    <nav>
+        <a href="#story">DESIGN</a>
+        <a href="#features">FEATURES</a>
+        <a href="#shop">PRODUCT</a>
+    </nav>
+
+    <button class="cart-btn" onclick="openCart()">
+        BAG (<span id="cartCount">0</span>)
+    </button>
+</header>
+
+<section class="hero">
+
+    <div>
+        <div class="label">SIGNATURE AUDIO · COLLECTION 01</div>
+
+        <h1>
+            Made for focus.<br>
+            <span>Designed for life.</span>
+        </h1>
+
+        <p>
+            Beautifully considered headphones with immersive sound,
+            everyday comfort, and a timeless silhouette.
+        </p>
+
+        <a href="#shop" class="btn btn-dark">
+            Discover Studio 01 ↗
+        </a>
+    </div>
+
+    <div class="hero-image">
+        <img
+            src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85"
+            alt="Premium wireless headphones"
+        >
+
+        <div class="image-label">
+            FORME / STUDIO 01
+        </div>
+    </div>
+
+</section>
+
+<div class="product-strip">
+    <span>THOUGHTFUL DESIGN</span>
+    <span>IMMERSIVE AUDIO</span>
+    <span>EVERYDAY COMFORT</span>
+    <span>TIMELESS FORM</span>
+</div>
+
+<section class="story" id="story">
+
+    <div class="story-image">
+        <img
+            src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=85"
+            alt="Headphones product design"
+        >
+    </div>
+
+    <div class="story-text">
+
+        <span class="number">01 / DESIGN</span>
+
+        <h2>
+            Engineered for<br>
+            pure performance.
+        </h2>
+
+        <p>
+            Every detail has a purpose. A balanced silhouette,
+            soft cushioning, and a clean design that feels
+            effortless in your everyday life.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="features" id="features">
+
+    <h2 class="section-title">
+        Less distraction.<br>
+        <span>More inspiration.</span>
+    </h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-number">01 / SOUND</div>
+            <h3>Immersive Audio</h3>
+            <p>
+                Enjoy a rich and balanced listening experience
+                for music, study, and everyday moments.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">02 / COMFORT</div>
+            <h3>Designed to Feel Right</h3>
+            <p>
+                A comfortable headphone design made for
+                long listening sessions.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-number">03 / FORM</div>
+            <h3>Timeless Silhouette</h3>
+            <p>
+                Minimal lines, refined materials, and a design
+                that belongs in every environment.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="shop" id="shop">
+
+    <div class="shop-grid">
+
+        <div class="shop-image">
+            <img
+                id="productImage"
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=85"
+                alt="FORME Studio 01 headphones"
+            >
+        </div>
+
+        <div class="shop-info">
+
+            <div class="label">FORME / STUDIO 01</div>
+
+            <h2>Studio 01 Wireless Headphones</h2>
+
+            <p class="description">
+                Minimal form. Maximum feeling.
+                Your everyday soundtrack, elevated.
+            </p>
+
+            <div class="price">
+                $199 <small>USD</small>
+            </div>
+
+            <label for="color">Color</label>
+
+            <select id="color">
+                <option>Silver</option>
+                <option>Black</option>
+                <option>White</option>
+            </select>
+
+            <label for="quantity">Quantity</label>
+
+            <div class="quantity-row">
+                <input
+                    id="quantity"
+                    type="number"
+                    value="1"
+                    min="1"
+                    max="10"
+                >
+
+                <button class="btn btn-outline" onclick="addToCart()">
+                    Add to Bag
+                </button>
+            </div>
+
+            <button class="btn btn-dark" onclick="buyNow()">
+                Buy Now ↗
+            </button>
+
+            <p class="shipping-note">
+                Product orders are demo-only until a real payment
+                provider, inventory, and order backend are connected.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="checkout" id="checkout">
+
+    <div class="checkout-box">
+
+        <h2>Complete your order.</h2>
+
+        <p>
+            Enter your contact details to prepare your order request.
+            This demo does not collect payments or store customer data.
+        </p>
+
+        <form id="orderForm">
+
+            <label for="name">Full Name</label>
+            <input
+                id="name"
+                type="text"
+                placeholder="Your full name"
+                required
+            >
+
+            <label for="email">Email Address</label>
+            <input
+                id="email"
+                type="email"
+                placeholder="you@example.com"
+                required
+            >
+
+            <label for="address">Delivery Address</label>
+            <input
+                id="address"
+                type="text"
+                placeholder="Your delivery address"
+                required
+            >
+
+            <label for="phone">Phone Number</label>
+            <input
+                id="phone"
+                type="tel"
+                placeholder="Your phone number"
+                required
+            >
+
+            <p id="orderSummary"></p>
+
+            <button class="btn btn-dark" type="submit">
+                Send Order Request ↗
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<section class="closing">
+
+    <h2>
+        Sound that inspires.<br>
+        <span>Design that lasts.</span>
+    </h2>
+
+    <a href="#shop" class="btn">
+        Discover Studio 01 ↗
+    </a>
+
+</section>
+
+<footer>
+
+    <a class="logo" href="#">FORME<span>.</span></a>
+
+    <p>Thoughtful technology. Everyday essentials.</p>
+
+    <a href="mailto:your-store@example.com">
+        CONTACT
+    </a>
+
+    <p>© 2026 FORME STUDIO</p>
+
+</footer>
+
+<div class="cart-panel" id="cartPanel">
+
+    <div class="cart-header">
+        <h2>Your Bag</h2>
+        <button class="close-btn" onclick="closeCart()">×</button>
+    </div>
+
+    <div id="cartContents">
+        <p class="empty-cart">Your bag is empty.</p>
+    </div>
+
+    <div class="cart-total">
+        <strong>Total</strong>
+        <strong id="cartTotal">$0</strong>
+    </div>
+
+    <button class="btn btn-dark" onclick="checkout()">
+        Checkout ↗
+    </button>
+
+</div>
+
+<script>
+const PRODUCT_NAME = "FORME Studio 01 Wireless Headphones";
+const PRODUCT_PRICE = 199;
+
+// Replace this with your real store email address
+const STORE_EMAIL = "your-store@example.com";
+
+let cart = [];
+let cartQuantity = 0;
+
+function getQuantity() {
+    let quantity = parseInt(document.getElementById("quantity").value);
+
+    if (isNaN(quantity) || quantity < 1) {
+        quantity = 1;
+    }
+
+    if (quantity > 10) {
+        quantity = 10;
+    }
+
+    return quantity;
+}
+
+function addToCart() {
+
+    const quantity = getQuantity();
+    const color = document.getElementById("color").value;
+
+    const existing = cart.find(
+        item => item.color === color
+    );
+
+    if (existing) {
+        existing.quantity += quantity;
+    } else {
+        cart.push({
+            name: PRODUCT_NAME,
+            price: PRODUCT_PRICE,
+            color: color,
+            quantity: quantity
+        });
+    }
+
+    updateCart();
+    openCart();
+}
+
+function updateCart() {
+
+    const contents = document.getElementById("cartContents");
+
+    cartQuantity = cart.reduce(
+        (total, item) => total + item.quantity,
+        0
+    );
+
+    document.getElementById("cartCount").textContent = cartQuantity;
+
+    let total = 0;
+
+    if (cart.length === 0) {
+        contents.innerHTML =
+            '<p class="empty-cart">Your bag is empty.</p>';
+    } else {
+
+        contents.innerHTML = "";
+
+        cart.forEach((item, index) => {
+
+            total += item.price * item.quantity;
+
+            const div = document.createElement("div");
+            div.className = "cart-product";
+
+            div.innerHTML = `
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=300&q=80">
+                <div>
+                    <p><strong>${item.name}</strong></p>
+                    <p>Color: ${item.color}</p>
+                    <p>Qty: ${item.quantity}</p>
+                    <p>$${item.price * item.quantity}</p>
+                    <button onclick="removeItem(${index})">Remove</button>
+                </div>
+            `;
+
+            contents.appendChild(div);
+        });
+    }
+
+    document.getElementById("cartTotal").textContent =
+        "$" + total.toFixed(2);
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function openCart() {
+    document.getElementById("cartPanel").classList.add("open");
+}
+
+function closeCart() {
+    document.getElementById("cartPanel").classList.remove("open");
+}
+
+function buyNow() {
+    addToCart();
+    checkout();
+}
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Your bag is empty. Add a product first.");
+        return;
+    }
+
+    closeCart();
+
+    document.getElementById("checkout").classList.add("active");
+
+    let summary = "";
+
+    cart.forEach(item => {
+        summary += `${item.name} / ${item.color} / Qty: ${item.quantity} / $${item.price * item.quantity}\n`;
+    });
+
+    document.getElementById("orderSummary").textContent =
+        "Order summary:\n" + summary +
+        "\nTotal: " + document.getElementById("cartTotal").textContent;
+
+    document.getElementById("checkout").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+document.getElementById("orderForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        if (cart.length === 0) {
+            alert("Your bag is empty.");
+            return;
+        }
+
+        const customerName =
+            document.getElementById("name").value;
+
+        const customerEmail =
+            document.getElementById("email").value;
+
+        const address =
+            document.getElementById("address").value;
+
+        const phone =
+            document.getElementById("phone").value;
+
+        let orderDetails = "";
+
+        cart.forEach(item => {
+            orderDetails +=
+                `${item.name}, Color: ${item.color}, Quantity: ${item.quantity}, Price: $${item.price * item.quantity}\n`;
+        });
+
+        const total =
+            document.getElementById("cartTotal").textContent;
+
+        const subject = encodeURIComponent(
+            "FORME Store Order Request"
+        );
+
+        const body = encodeURIComponent(
+            `New order request\n\n` +
+            `Customer: ${customerName}\n` +
+            `Email: ${customerEmail}\n` +
+            `Address: ${address}\n` +
+            `Phone: ${phone}\n\n` +
+            `Order:\n${orderDetails}\n` +
+            `Total: ${total}\n\n` +
+            `Please confirm product availability and payment details.`
+        );
+
+        alert(
+            "Your email app will open with the order request. " +
+            "This is not a confirmed or paid order."
+        );
+
+        window.location.href =
+            `mailto:${STORE_EMAIL}?subject=${subject}&body=${body}`;
+    }
+);
+</script>
+
+</body>
+</html>
+
