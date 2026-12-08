@@ -1,0 +1,86 @@
+{
+  "entities": {
+    "StudyNotebook": {
+      "title": "StudyNotebook",
+      "description": "A student question-paper and answer-writing notebook belonging to a signed-in user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Notebook title" },
+        "subject": { "type": "string", "description": "Subject name" },
+        "gradeLevel": { "type": "string", "description": "Grade or class level" },
+        "studentName": { "type": "string", "description": "Student name for PDF export" },
+        "sourceFileName": { "type": "string", "description": "Uploaded PDF or image filename" },
+        "sourceType": {
+          "type": "string",
+          "enum": ["NONE", "PDF", "IMAGE", "SAMPLE"],
+          "description": "Type of attached question paper"
+        },
+        "localSourcePath": { "type": "string", "description": "On-device path to imported PDF or image" },
+        "questionCount": { "type": "integer", "description": "Number of questions in the notebook" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "subject",
+        "gradeLevel",
+        "studentName",
+        "sourceFileName",
+        "sourceType",
+        "localSourcePath",
+        "questionCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudyQuestion": {
+      "title": "StudyQuestion",
+      "description": "An extracted or student-created question with structured answer blocks.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "notebookId": { "type": "string", "description": "Parent StudyNotebook document ID" },
+        "orderIndex": { "type": "integer", "description": "Display ordering index" },
+        "label": { "type": "string", "description": "Question label such as Q1 or Q2(a)" },
+        "questionText": { "type": "string", "description": "Extracted or typed question statement" },
+        "questionType": {
+          "type": "string",
+          "enum": ["MCQ", "SHORT_ANSWER", "LONG_ANSWER", "NUMERICAL", "EQUATION", "PROOF", "DIAGRAM", "OTHER"],
+          "description": "Question classification"
+        },
+        "marks": { "type": "string", "description": "Marks label if visible" },
+        "blocks": { "type": "array", "description": "Ordered list of answer blocks (TEXT, MATH, DRAW, GRAPH)" },
+        "aiAssistanceNote": { "type": "string", "description": "Saved AI hint, explanation, or feedback" },
+        "solved": { "type": "boolean", "description": "Whether student marked the question solved" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "notebookId",
+        "orderIndex",
+        "label",
+        "questionText",
+        "questionType",
+        "marks",
+        "blocks",
+        "aiAssistanceNote",
+        "solved",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/notebooks/{notebookId}": {
+      "schema": { "$ref": "#/entities/StudyNotebook" },
+      "description": "User-scoped study notebooks containing uploaded paper metadata."
+    },
+    "/users/{userId}/notebooks/{notebookId}/questions/{questionId}": {
+      "schema": { "$ref": "#/entities/StudyQuestion" },
+      "description": "Questions and answer blocks inside a user's study notebook."
+    }
+  }
+}

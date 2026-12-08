@@ -1,0 +1,6 @@
+{
+  "name": "StudySolve",
+  "description": "Smart student PDF & photo question paper reader, math equation & answer notebook, graphing calculator, diagram sketch pad, and Gemini AI study assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
